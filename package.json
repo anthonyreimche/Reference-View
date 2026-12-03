@@ -1,7 +1,7 @@
 {
   "name": "safelight-reference-view",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Reference View extension for Safelight: pins a reference photo beside the one being edited.",
   "type": "module",
   "scripts": {

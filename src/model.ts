@@ -50,11 +50,12 @@ export function readState(get: (key: keyof ReferenceState) => unknown): Referenc
 }
 
 /** The toolbar's toggle: hide a reference that shows, show the pinned one,
- *  else pin the open photo and show it. */
+ *  else pin the open photo and show it. A reference that left the catalogue
+ *  doesn't show, whatever `shown` says, so the toggle pins the open photo. */
 export function toggled(state: ReferenceState, openId: string | null, inCatalogue: (id: string) => boolean): ReferenceState {
-  if (state.shown) return { ...state, shown: false };
-  if (state.photoId !== null && inCatalogue(state.photoId)) return { ...state, shown: true };
-  if (openId === null) return state;
+  const pinned = state.photoId !== null && inCatalogue(state.photoId);
+  if (pinned) return { ...state, shown: !state.shown };
+  if (openId === null) return { ...state, shown: false };
   return { ...state, photoId: openId, shown: true };
 }
 

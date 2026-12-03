@@ -120,7 +120,7 @@ export function ReferencePane() {
   const photo = api.stores.useCatalogStore((s) => (photoId === null ? undefined : s.photos.find((p) => p.id === photoId)));
   if (!shown || !photo) return null;
 
-  const { Button, tokens } = api.ui;
+  const { Button, Row, tokens } = api.ui;
   const above = layout === "above";
   const other = above ? "beside" : "above";
 
@@ -138,7 +138,18 @@ export function ReferencePane() {
         boxSizing: "border-box",
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 6, paddingBottom: 6, fontSize: 11, color: tokens.textMuted }}>
+      <Row
+        gap={6}
+        style={{
+          marginBottom: 6,
+          padding: "2px 2px 2px 8px",
+          background: tokens.surface2,
+          border: `1px solid ${tokens.border}`,
+          borderRadius: 4,
+          fontSize: tokens.textSm,
+          color: tokens.textMuted,
+        }}
+      >
         <span style={{ color: tokens.textSecondary }}>Reference</span>
         <span
           title={photo.relPath}
@@ -158,7 +169,7 @@ export function ReferencePane() {
         <Button size="sm" variant="ghost" aria-label="Close the reference" title="Close the reference" onClick={() => write({ shown: false })}>
           <CloseIcon />
         </Button>
-      </div>
+      </Row>
       <ReferenceImage photo={photo} />
     </div>
   );

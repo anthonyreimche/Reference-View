@@ -14,9 +14,11 @@ import type {
   ModuleId,
   RenderPhotosOptions,
   RenderedPhoto,
+  RowProps,
   SafelightAPI,
   SharedVariablesAPI,
   SlotContribution,
+  StatusButtonProps,
   VariableSnapshot,
 } from "../../src/safelight";
 
@@ -96,6 +98,16 @@ export function fakeApi(photos: CatalogPhoto[] = [photo("A"), photo("B")]): Rig 
     <button data-kit="button" data-variant={variant} data-size={size} data-active={active ? "" : undefined} {...rest} />
   );
 
+  const StatusButton = ({ pressed, expanded, type = "button", ...rest }: StatusButtonProps) => (
+    <button data-kit="StatusButton" type={type} aria-pressed={pressed} aria-expanded={expanded} {...rest} />
+  );
+
+  const Row = ({ children, gap = 8, align = "center", justify, wrap, style }: RowProps) => (
+    <div data-kit="row" style={{ display: "flex", gap, alignItems: align, justifyContent: justify, flexWrap: wrap ? "wrap" : undefined, ...style }}>
+      {children}
+    </div>
+  );
+
   const api = {
     version: 1,
     extensionId: "reference-view",
@@ -105,11 +117,15 @@ export function fakeApi(photos: CatalogPhoto[] = [photo("A"), photo("B")]): Rig 
     registerKeybinding: (c: KeyActionContribution) => void keybindings.push(c),
     ui: {
       Button,
+      Row,
+      StatusButton,
       tokens: {
         textPrimary: "var(--color-text-primary)",
         textSecondary: "var(--color-text-secondary)",
         textMuted: "var(--color-text-muted)",
         border: "var(--color-border)",
+        textSm: "var(--sl-text-sm)",
+        surface2: "var(--color-surface-2)",
       },
     },
     keybindings: {

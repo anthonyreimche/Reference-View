@@ -128,4 +128,32 @@ describe("the toolbar button", () => {
     fireEvent.click(button);
     expect(button.getAttribute("aria-pressed")).toBe("false");
   });
+
+  it("is the kit's status-bar button, a word like its neighbours", () => {
+    const rig = started();
+    const Toolbar = rig.slots.find((s) => s.id === TOOLBAR_ID)!.component;
+    render(<Toolbar />);
+    const button = screen.getByRole("button", { name: "Reference" });
+    expect(button.dataset.kit).toBe("StatusButton");
+    expect(button.textContent).toBe("Reference");
+    expect(button.querySelector("svg")).toBeNull();
+  });
+
+  it("isn't pressed once the shown reference leaves the catalogue, and one press pins the open photo", () => {
+    const rig = started();
+    open(rig, "A");
+    const Toolbar = rig.slots.find((s) => s.id === TOOLBAR_ID)!.component;
+    render(<Toolbar />);
+    const button = screen.getByRole("button", { name: "Reference" });
+    act(() => rig.menuItems[0].onClick(["B"]));
+    expect(button.getAttribute("aria-pressed")).toBe("true");
+
+    act(() => rig.catalogue.setState({ photos: [photo("A")] }));
+    expect(button.getAttribute("aria-pressed")).toBe("false");
+
+    fireEvent.click(button);
+    expect(rig.settings.get("photoId")).toBe("A");
+    expect(rig.settings.get("shown")).toBe(true);
+    expect(button.getAttribute("aria-pressed")).toBe("true");
+  });
 });

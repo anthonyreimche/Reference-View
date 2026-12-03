@@ -74,6 +74,19 @@ describe("the reference pane", () => {
     shown(fakeApi());
     expect(screen.getByText("Reference")).toBeTruthy();
     expect(screen.getByText("A.NEF")).toBeTruthy();
+    expect(screen.getByText("Reference").parentElement?.dataset.kit).toBe("row");
+  });
+
+  it("sizes its header with core's small type, so it grows with Larger text", () => {
+    shown(fakeApi());
+    expect(screen.getByText("Reference").parentElement?.style.fontSize).toBe("var(--sl-text-sm)");
+  });
+
+  it("sets its header on a theme surface, not the bare surround, so its text keeps its contrast", () => {
+    shown(fakeApi());
+    const header = screen.getByText("Reference").parentElement!;
+    expect(header.style.background).toBe("var(--color-surface-2)");
+    expect(header.style.border).toBe("1px solid var(--color-border)");
   });
 
   it("shows the grid preview at once, then a frame rendered for the pane", async () => {

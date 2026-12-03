@@ -21,6 +21,10 @@ describe("toggled", () => {
     expect(toggled(state({ photoId: "gone" }), "B", exists("B"))).toEqual(state({ photoId: "B", shown: true }));
   });
 
+  it("pins the open photo when the shown reference left the catalogue", () => {
+    expect(toggled(state({ photoId: "gone", shown: true }), "B", exists("B"))).toEqual(state({ photoId: "B", shown: true }));
+  });
+
   it("does nothing with no reference and no photo open", () => {
     expect(toggled(state(), null, exists())).toEqual(state());
   });

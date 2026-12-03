@@ -4,7 +4,7 @@ A [Safelight](https://github.com/anthonyreimche/SafeLight) extension that pins
 a reference photo beside the one you're editing in Develop, so a set of photos
 can be brought to one look by eye.
 
-Needs Safelight 3.2.8 or later.
+Needs Safelight 3.2.9 or later.
 
 ## How to use it
 
@@ -24,7 +24,7 @@ photo itself and the pane catches up once the edit is stored.
 
 With [Colour Mapping](https://github.com/anthonyreimche/Colour-Mapping) 1.1.0
 or later installed, its panel offers **Match to reference** while a reference
-shows. It analyses the reference as the colour source and matches the open
+shows. It analyzes the reference as the colour source and matches the open
 photo to it, as one undo step.
 
 Other extensions can do the same: while a reference shows, the shared variable

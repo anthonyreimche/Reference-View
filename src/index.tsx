@@ -9,7 +9,6 @@
 // photo. The shared "reference.photo" variable names the photo while it shows,
 // for an extension that matches against it (Colour Mapping).
 
-import { ReferenceIcon } from "./icons";
 import { MENU_ID, PANE_ID, TOGGLE_ACTION, TOOLBAR_ID } from "./model";
 import { ReferencePane } from "./ReferencePane";
 import { React, api, initRuntime } from "./rt";
@@ -17,20 +16,18 @@ import type { SafelightAPI } from "./safelight";
 import { pin, startStore, store, toggle } from "./store";
 
 function ReferenceToolbar() {
-  const shown = store()((s) => s.shown);
+  const { photoId, shown } = store()();
+  const present = api.stores.useCatalogStore((s) => photoId !== null && s.photos.some((p) => p.id === photoId));
   const combo = api.keybindings.getBinding(TOGGLE_ACTION);
+  const { StatusButton } = api.ui;
   return (
-    <api.ui.Button
-      size="sm"
-      variant="ghost"
-      active={shown}
-      aria-pressed={shown}
+    <StatusButton
+      pressed={shown && present}
       title={`Show a reference photo beside this one${combo ? ` (${combo})` : ""}`}
       onClick={toggle}
     >
-      <ReferenceIcon />
-      <span>Reference</span>
-    </api.ui.Button>
+      Reference
+    </StatusButton>
   );
 }
 

@@ -24,7 +24,7 @@ const catalogue = () => api.stores.useCatalogStore.getState();
 const findPhoto = (id: string | null): CatalogPhoto | undefined =>
   id === null ? undefined : catalogue().photos.find((p) => p.id === id);
 
-/** Stores the keys of `next` that differ from the state. */
+/** Persists changed keys to settings, which is how other windows follow. */
 export function write(next: Partial<ReferenceState>): void {
   const now = store().getState();
   for (const key of KEYS) {
@@ -38,7 +38,6 @@ export function toggle(): void {
   write(toggled(store().getState(), catalogue().activePhotoId, (id) => findPhoto(id) !== undefined));
 }
 
-/** Pins `photoId` and shows it. */
 export function pin(photoId: string): void {
   write({ photoId, shown: true });
 }

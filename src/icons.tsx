@@ -25,15 +25,6 @@ function Glyph({ size, children }: { size: number; children: React.ReactNode }) 
   );
 }
 
-/** Two frames side by side, the left one pinned. */
-export const ReferenceIcon = ({ size = 13 }: { size?: number }) => (
-  <Glyph size={size}>
-    <rect x={2} y={6} width={9} height={12} rx={1.5} />
-    <rect x={13} y={6} width={9} height={12} rx={1.5} />
-    <line x1={6.5} y1={3} x2={6.5} y2={6} />
-  </Glyph>
-);
-
 /** The panes in a row. */
 export const BesideIcon = ({ size = 13 }: { size?: number }) => (
   <Glyph size={size}>
