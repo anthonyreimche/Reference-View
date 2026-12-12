@@ -19,14 +19,15 @@ function ReferenceToolbar() {
   const { photoId, shown } = store()();
   const present = api.stores.useCatalogStore((s) => photoId !== null && s.photos.some((p) => p.id === photoId));
   const combo = api.keybindings.getBinding(TOGGLE_ACTION);
+  const t = api.i18n.useT();
   const { StatusButton } = api.ui;
   return (
     <StatusButton
       pressed={shown && present}
-      title={`Show a reference photo beside this one${combo ? ` (${combo})` : ""}`}
+      title={combo ? t("Show a reference photo beside this one ({key})", { key: combo }) : t("Show a reference photo beside this one")}
       onClick={toggle}
     >
-      Reference
+      {t("Reference")}
     </StatusButton>
   );
 }

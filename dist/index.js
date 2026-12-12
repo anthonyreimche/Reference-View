@@ -192,7 +192,7 @@ function L({ photo: e }) {
 		});
 		return n.observe(e), () => n.disconnect();
 	}, []);
-	let i = n ? m(n.w, n.h, window.devicePixelRatio || 1, e.width, e.height) : 0, a = g.catalog.useEditedAt(e.id), o = I(e.id, i, a);
+	let i = n ? m(n.w, n.h, window.devicePixelRatio || 1, e.width, e.height) : 0, a = g.catalog.useEditedAt(e.id), o = I(e.id, i, a), s = g.i18n.useT();
 	return /* @__PURE__ */ h.createElement("div", {
 		ref: t,
 		style: {
@@ -203,7 +203,7 @@ function L({ photo: e }) {
 		}
 	}, o && /* @__PURE__ */ h.createElement("img", {
 		src: o,
-		alt: `Reference photo ${e.filename}`,
+		alt: s("Reference photo {name}", { name: e.filename }),
 		draggable: !1,
 		style: {
 			position: "absolute",
@@ -215,9 +215,9 @@ function L({ photo: e }) {
 	}));
 }
 function R() {
-	let { photoId: e, shown: t, layout: n } = C()(), r = g.stores.useCatalogStore((t) => e === null ? void 0 : t.photos.find((t) => t.id === e));
+	let { photoId: e, shown: t, layout: n } = C()(), r = g.stores.useCatalogStore((t) => e === null ? void 0 : t.photos.find((t) => t.id === e)), i = g.i18n.useT();
 	if (!t || !r) return null;
-	let { Button: i, Row: a, tokens: o } = g.ui, s = n === "above", c = s ? "beside" : "above";
+	let { Button: a, Row: o, tokens: s } = g.ui, c = n === "above", l = c ? "beside" : "above";
 	return /* @__PURE__ */ h.createElement("div", {
 		"data-canvas-beside": n,
 		style: {
@@ -226,22 +226,22 @@ function R() {
 			flexDirection: "column",
 			minWidth: 0,
 			minHeight: 0,
-			paddingRight: s ? 0 : P,
-			paddingBottom: s ? P : 0,
+			paddingRight: c ? 0 : P,
+			paddingBottom: c ? P : 0,
 			boxSizing: "border-box"
 		}
-	}, /* @__PURE__ */ h.createElement(a, {
+	}, /* @__PURE__ */ h.createElement(o, {
 		gap: 6,
 		style: {
 			marginBottom: 6,
 			padding: "2px 2px 2px 8px",
-			background: o.surface2,
-			border: `1px solid ${o.border}`,
+			background: s.surface2,
+			border: `1px solid ${s.border}`,
 			borderRadius: 4,
-			fontSize: o.textSm,
-			color: o.textMuted
+			fontSize: s.textSm,
+			color: s.textMuted
 		}
-	}, /* @__PURE__ */ h.createElement("span", { style: { color: o.textSecondary } }, "Reference"), /* @__PURE__ */ h.createElement("span", {
+	}, /* @__PURE__ */ h.createElement("span", { style: { color: s.textSecondary } }, i("Reference")), /* @__PURE__ */ h.createElement("span", {
 		title: r.relPath,
 		style: {
 			flex: "1 1 auto",
@@ -249,31 +249,31 @@ function R() {
 			overflow: "hidden",
 			textOverflow: "ellipsis",
 			whiteSpace: "nowrap",
-			color: o.textPrimary
+			color: s.textPrimary
 		}
-	}, r.filename), /* @__PURE__ */ h.createElement(i, {
+	}, r.filename), /* @__PURE__ */ h.createElement(a, {
 		size: "sm",
 		variant: "ghost",
-		"aria-label": `Show the reference ${c}`,
-		title: `Show the reference ${c} the photo you're editing`,
-		onClick: () => D({ layout: c })
-	}, s ? /* @__PURE__ */ h.createElement(y, null) : /* @__PURE__ */ h.createElement(b, null)), /* @__PURE__ */ h.createElement(i, {
+		"aria-label": i(c ? "Show the reference beside" : "Show the reference above"),
+		title: i(c ? "Show the reference beside the photo you're editing" : "Show the reference above the photo you're editing"),
+		onClick: () => D({ layout: l })
+	}, c ? /* @__PURE__ */ h.createElement(y, null) : /* @__PURE__ */ h.createElement(b, null)), /* @__PURE__ */ h.createElement(a, {
 		size: "sm",
 		variant: "ghost",
-		"aria-label": "Close the reference",
-		title: "Close the reference",
+		"aria-label": i("Close the reference"),
+		title: i("Close the reference"),
 		onClick: () => D({ shown: !1 })
 	}, /* @__PURE__ */ h.createElement(x, null))), /* @__PURE__ */ h.createElement(L, { photo: r }));
 }
 //#endregion
 //#region src/index.tsx
 function z() {
-	let { photoId: e, shown: t } = C()(), n = g.stores.useCatalogStore((t) => e !== null && t.photos.some((t) => t.id === e)), r = g.keybindings.getBinding(i), { StatusButton: a } = g.ui;
-	return /* @__PURE__ */ h.createElement(a, {
+	let { photoId: e, shown: t } = C()(), n = g.stores.useCatalogStore((t) => e !== null && t.photos.some((t) => t.id === e)), r = g.keybindings.getBinding(i), a = g.i18n.useT(), { StatusButton: o } = g.ui;
+	return /* @__PURE__ */ h.createElement(o, {
 		pressed: t && n,
-		title: `Show a reference photo beside this one${r ? ` (${r})` : ""}`,
+		title: r ? a("Show a reference photo beside this one ({key})", { key: r }) : a("Show a reference photo beside this one"),
 		onClick: O
-	}, "Reference");
+	}, a("Reference"));
 }
 var B = null;
 function V(e) {

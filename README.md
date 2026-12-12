@@ -30,6 +30,10 @@ photo to it, as one undo step.
 Other extensions can do the same: while a reference shows, the shared variable
 `reference.photo` holds `{ photoId, name }`, and `null` otherwise.
 
+## Languages
+
+From 1.1.0, on Safelight 3.2.11 or newer, the Reference button, the pane, the photo menu item and the shortcut's name follow Safelight's language: English, French, German, Simplified Chinese and Traditional Chinese. The translations are in `locales/`, keyed by the English text.
+
 ## Licence
 
 GPL-3.0-only.

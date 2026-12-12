@@ -100,13 +100,14 @@ function ReferenceImage({ photo }: { photo: CatalogPhoto }) {
   const edge = size ? renderEdge(size.w, size.h, window.devicePixelRatio || 1, photo.width, photo.height) : 0;
   const stamp = api.catalog.useEditedAt(photo.id);
   const src = useReferenceFrame(photo.id, edge, stamp);
+  const t = api.i18n.useT();
 
   return (
     <div ref={box} style={{ position: "relative", flex: "1 1 0", minWidth: 0, minHeight: 0 }}>
       {src && (
         <img
           src={src}
-          alt={`Reference photo ${photo.filename}`}
+          alt={t("Reference photo {name}", { name: photo.filename })}
           draggable={false}
           style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain" }}
         />
@@ -118,6 +119,7 @@ function ReferenceImage({ photo }: { photo: CatalogPhoto }) {
 export function ReferencePane() {
   const { photoId, shown, layout } = store()();
   const photo = api.stores.useCatalogStore((s) => (photoId === null ? undefined : s.photos.find((p) => p.id === photoId)));
+  const t = api.i18n.useT();
   if (!shown || !photo) return null;
 
   const { Button, Row, tokens } = api.ui;
@@ -150,7 +152,7 @@ export function ReferencePane() {
           color: tokens.textMuted,
         }}
       >
-        <span style={{ color: tokens.textSecondary }}>Reference</span>
+        <span style={{ color: tokens.textSecondary }}>{t("Reference")}</span>
         <span
           title={photo.relPath}
           style={{ flex: "1 1 auto", minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: tokens.textPrimary }}
@@ -160,13 +162,13 @@ export function ReferencePane() {
         <Button
           size="sm"
           variant="ghost"
-          aria-label={`Show the reference ${other}`}
-          title={`Show the reference ${other} the photo you're editing`}
+          aria-label={above ? t("Show the reference beside") : t("Show the reference above")}
+          title={above ? t("Show the reference beside the photo you're editing") : t("Show the reference above the photo you're editing")}
           onClick={() => write({ layout: other })}
         >
           {above ? <BesideIcon /> : <AboveIcon />}
         </Button>
-        <Button size="sm" variant="ghost" aria-label="Close the reference" title="Close the reference" onClick={() => write({ shown: false })}>
+        <Button size="sm" variant="ghost" aria-label={t("Close the reference")} title={t("Close the reference")} onClick={() => write({ shown: false })}>
           <CloseIcon />
         </Button>
       </Row>

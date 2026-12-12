@@ -49,12 +49,29 @@ export interface Rig {
   previews: Map<string, Blob>;
   previewReads: string[];
   renders: RenderCall[];
+  /** Every key the extension asked api.i18n for, in any language. */
+  asked: Set<string>;
 }
+
+/** The interface's language and the extension's messages in it; English when left out. */
+export interface FakeLanguage {
+  language?: string;
+  messages?: Record<string, string>;
+}
+
+/** Fills `{name}` placeholders the way core does; plural forms aren't needed here. */
+const fill = (text: string, values?: Readonly<Record<string, string | number>>): string =>
+  text.replace(/\{(\w+)\}/g, (token, name: string) => (values?.[name] === undefined ? token : String(values[name])));
 
 export const photo = (id: string, width = 6000, height = 4000): CatalogPhoto =>
   ({ id, filename: `${id}.NEF`, width, height }) as CatalogPhoto;
 
-export function fakeApi(photos: CatalogPhoto[] = [photo("A"), photo("B")]): Rig {
+export function fakeApi(photos: CatalogPhoto[] = [photo("A"), photo("B")], { language = "en", messages = {} }: FakeLanguage = {}): Rig {
+  const asked = new Set<string>();
+  const t = (key: string, values?: Readonly<Record<string, string | number>>): string => {
+    asked.add(key);
+    return fill(messages[key] ?? key, values);
+  };
   const catalogue = create<Catalogue>()(() => ({ photos, activePhotoId: null }));
   const module = create<{ current: ModuleId }>()(() => ({ current: "develop" as ModuleId }));
   const edits = create<Record<string, number>>()(() => ({}));
@@ -115,6 +132,13 @@ export function fakeApi(photos: CatalogPhoto[] = [photo("A"), photo("B")]): Rig 
     registerSlot: (c: SlotContribution) => void slots.push(c),
     registerGridMenuItem: (c: GridMenuItemContribution) => void menuItems.push(c),
     registerKeybinding: (c: KeyActionContribution) => void keybindings.push(c),
+    i18n: {
+      t,
+      useT: () => t,
+      language: () => language,
+      useLanguage: () => language,
+      onChange: () => () => {},
+    },
     ui: {
       Button,
       Row,
@@ -187,5 +211,6 @@ export function fakeApi(photos: CatalogPhoto[] = [photo("A"), photo("B")]): Rig 
     previews,
     previewReads,
     renders,
+    asked,
   };
 }

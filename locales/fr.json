@@ -1,0 +1,14 @@
+{
+  "Reference View": "Vue de référence",
+  "Use as reference photo": "Utiliser comme photo de référence",
+  "Show reference photo": "Afficher la photo de référence",
+  "Reference": "Référence",
+  "Show a reference photo beside this one ({key})": "Afficher une photo de référence à côté de celle-ci ({key})",
+  "Show a reference photo beside this one": "Afficher une photo de référence à côté de celle-ci",
+  "Reference photo {name}": "Photo de référence {name}",
+  "Show the reference beside": "Afficher la référence à côté",
+  "Show the reference above": "Afficher la référence au-dessus",
+  "Show the reference beside the photo you're editing": "Afficher la référence à côté de la photo que vous retouchez",
+  "Show the reference above the photo you're editing": "Afficher la référence au-dessus de la photo que vous retouchez",
+  "Close the reference": "Fermer la référence"
+}

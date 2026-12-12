@@ -1,0 +1,14 @@
+{
+  "Reference View": "参考视图",
+  "Use as reference photo": "用作参考照片",
+  "Show reference photo": "显示参考照片",
+  "Reference": "参考",
+  "Show a reference photo beside this one ({key})": "在此照片旁显示一张参考照片（{key}）",
+  "Show a reference photo beside this one": "在此照片旁显示一张参考照片",
+  "Reference photo {name}": "参考照片 {name}",
+  "Show the reference beside": "在旁边显示参考",
+  "Show the reference above": "在上方显示参考",
+  "Show the reference beside the photo you're editing": "在正在编辑的照片旁边显示参考",
+  "Show the reference above the photo you're editing": "在正在编辑的照片上方显示参考",
+  "Close the reference": "关闭参考"
+}
